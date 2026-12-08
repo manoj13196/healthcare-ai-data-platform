@@ -1,0 +1,34 @@
+[project]
+name = "healthcare-data-platform"
+version = "0.1.0"
+description = "A synthetic healthcare batch data platform for learning data engineering."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic==2.14.4",
+    "pyspark==4.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "dbt-core==1.12.8",
+    "dbt-postgres==1.11.0",
+    "duckdb==2.0.1",
+    "pandas==3.1.2",
+    "pre-commit>=4,<5",
+    "pytest>=8,<9",
+    "ruff>=0.14,<0.15",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".uv-cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Make repo modules such as data_gen importable when pytest runs on Windows.
+pythonpath = ["."]
