@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: silver
+    schema: staging
+    description: "Pseudonymized source-aligned Silver tables bulk-loaded from Parquet."
+    tables:
+      - name: patients
+      - name: encounters
+      - name: claims
+      - name: claims_transactions
+      - name: providers
+      - name: payers
+      - name: payer_transitions

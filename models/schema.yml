@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: stg_encounters
+    description: "Typed Silver encounter rows; one row per accepted encounter."
+    columns:
+      - name: encounter_id
+        description: "Stable source encounter key."
+        data_tests: [unique, not_null]
+      - name: patient_key
+        description: "Salted patient pseudonym; direct patient identifiers are excluded."
+        data_tests: [not_null]
+      - name: payer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_payers')
+                field: payer_id
+  - name: stg_claims
+    columns:
+      - name: claim_id
+        data_tests: [unique, not_null]
+      - name: patient_key
+        data_tests: [not_null]
+  - name: stg_claim_transactions
+    columns:
+      - name: transaction_id
+        data_tests: [unique, not_null]
+      - name: claim_id
+        data_tests: [not_null]
+  - name: stg_payers
+    columns:
+      - name: payer_id
+        data_tests: [unique, not_null]
+  - name: stg_providers
+    columns:
+      - name: provider_id
+        data_tests: [unique, not_null]
+  - name: fact_encounters
+    description: "One row per encounter; supports late source corrections through merge."
+    columns:
+      - name: encounter_id
+        data_tests: [unique, not_null]
+      - name: patient_key
+        data_tests: [not_null]
+      - name: patient_responsibility
+        data_tests: [not_null]
+  - name: fact_claims
+    description: "One row per claim, with its transaction totals."
+    columns:
+      - name: claim_id
+        data_tests: [unique, not_null]
+      - name: patient_key
+        data_tests: [not_null]
+  - name: dim_payer
+    columns:
+      - name: payer_id
+        data_tests: [unique, not_null]
+  - name: dim_provider
+    columns:
+      - name: provider_id
+        data_tests: [unique, not_null]
+  - name: dim_patient
+    description: "SCD Type 2 patient demographics and coverage, with validity dates."
+    columns:
+      - name: patient_key
+        data_tests: [not_null]
+      - name: is_current
+        data_tests: [not_null]

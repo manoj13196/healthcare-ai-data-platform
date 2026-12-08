@@ -1,0 +1,22 @@
+name: healthcare_analytics
+version: "1.0.0"
+config-version: 2
+profile: healthcare_analytics
+
+model-paths: [models]
+snapshot-paths: [snapshots]
+test-paths: [tests]
+macro-paths: [macros]
+clean-targets: [target, dbt_packages]
+
+models:
+  healthcare_analytics:
+    +schema: gold
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+snapshots:
+  healthcare_analytics:
+    +target_schema: gold
