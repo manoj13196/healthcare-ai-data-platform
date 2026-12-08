@@ -1,0 +1,20 @@
+FROM python:3.14.4-slim-trixie
+
+# Run Spark in Linux: the Windows PySpark writer needs Hadoop utilities not shipped upstream.
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y openjdk-21-jre-headless python3-pytest \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY .venv/Lib/site-packages/pyspark /opt/spark
+
+ENV JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+ENV SPARK_HOME=/opt/spark
+ENV PYTHONPATH="/workspace:/opt/spark:/opt/spark/python/lib/pyspark.zip:/opt/spark/python/lib/py4j-0.10.9.9-src.zip"
+ENV PYSPARK_PYTHON=/usr/bin/python3
+ENV PYSPARK_DRIVER_PYTHON=/usr/bin/python3
+ENV PATH="${JAVA_HOME}/bin:/opt/spark/bin:${PATH}"
+WORKDIR /workspace
+
+RUN chmod +x /opt/spark/bin/* /opt/spark/sbin/*
+
+ENTRYPOINT ["/usr/bin/python3", "-m", "data_gen.silver"]
