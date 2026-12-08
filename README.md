@@ -2,6 +2,8 @@
 
 A learning project for a local, synthetic healthcare batch data platform. See [docs/SPEC.md](docs/SPEC.md) for the architecture and phase plan.
 
+> **Current working agreement:** the old `AGENTS.md` instructions were superseded by the user and could not be rewritten due to file permissions. For the active teaching pace and handoff, follow this README's “Current hands-on status” and “Git and local files” sections. Keep explanations simple and practical, explain why before commands/code, and let the user run installs and learning commands one step at a time.
+
 ## Development setup
 
 Install the pinned development tools with `uv sync --group dev`, then use `uv run ruff check .` and `uv run pytest`.
@@ -27,5 +29,7 @@ Only the source-generation step has been rerun since the reset. The next pipelin
 ## Git and local files
 
 Commit source code, tests, configuration, and documentation as each learning milestone is completed. Do not commit generated datasets (`data/`), downloaded tools (`.tools/`), Python environments/caches, or the private `.env`. Commit `.env.example` as a template without real credentials. We stage only the files for the current milestone rather than committing every existing downstream module at once.
+
+The new GitHub repository is `https://github.com/manoj13196/healthcare-ai-data-platform.git`. The baseline commit `d0c6944` (`chore: add Synthea source setup baseline`) is present on `origin/main`. The HTTPS remote includes the personal username `manoj13196` to keep the user's personal and office GitHub identities separate. Use Git Credential Manager/browser sign-in; never put a password or token in project files or chat.
 
 For the architecture and learning checkpoints, see [docs/SPEC.md](docs/SPEC.md) and [docs/learning-journal.md](docs/learning-journal.md). Tool versions and measured source sizes are recorded in [docs/versions.md](docs/versions.md). Cloud services have not been used.

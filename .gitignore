@@ -19,3 +19,6 @@ dbt_packages/
 logs/
 .tools/
 data/
+
+# Personal learning documents
+/docs/
