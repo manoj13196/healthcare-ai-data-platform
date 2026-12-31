@@ -148,4 +148,34 @@ Check dbt’s connection, then build models and run tests:
 
 Gold includes encounter and claim facts, patient/payer/provider/date/diagnosis dimensions, and a monthly payer cost summary. These are the approved analytics layer for the planned AI assistant. The AI phase will use read-only access to selected Gold tables; it will not query `restricted` patient identifiers.
 
+### Verify the AI database account
+
+The pipeline keeps its existing `DATABASE_*` settings for the PostgreSQL owner account. The AI uses a separate `AI_DATABASE_*` set for the `ai_reader` login, which has read access only to approved Gold data. Add these settings to your ignored local `.env` file, using the password you set for `ai_reader` in pgAdmin:
+
+```dotenv
+AI_DATABASE_HOST=127.0.0.1
+AI_DATABASE_PORT=5432
+AI_DATABASE_USER=ai_reader
+AI_DATABASE_PASSWORD=your-local-ai-reader-password
+AI_DATABASE_NAME=healthcare-ai-data-platform
+```
+
+Keep the password local and do not commit `.env`. Then verify the connection and permission:
+
+```powershell
+uv run python -m ai_assistant.check_connection
+```
+
+The check uses a fixed `COUNT(*)` query against `gold.agg_monthly_payer_cost`; it does not accept or run model-generated SQL. A successful result confirms that the app connects as `ai_reader` and can read the approved Gold table. The next AI step is to send a natural-language question to local Ollama and map it to a fixed, parameterized query.
+
+### Ask a question with the local AI
+
+With Ollama running and `qwen3:4b` available locally, start the small command-line assistant:
+
+```powershell
+uv run python -m ai_assistant.ask
+```
+
+For this first slice, ask which payer had the highest patient responsibility in a named month, for example, `Which payer had the highest patient responsibility in December 2024?`. Ollama extracts only whether the question is supported and the month. Python validates that response, chooses a fixed SQL query, and binds the month as a parameter. The query reads only `gold.agg_monthly_payer_cost`; the answer includes the payer ID because the AI role is not granted access to the payer-name dimension yet. Ollama's local `/api/chat` endpoint supports JSON-schema output for this intent extraction ([Ollama API docs](https://docs.ollama.com/api/chat), [structured output docs](https://docs.ollama.com/capabilities/structured-outputs)).
+
 Generated datasets, downloaded tools, `.venv`, and `.env` are ignored by Git. Only source code and placeholder configuration belong in commits.

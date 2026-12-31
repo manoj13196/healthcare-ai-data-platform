@@ -444,8 +444,10 @@ name = "healthcare-data-platform"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "psycopg2-binary" },
     { name = "pydantic" },
     { name = "pyspark" },
+    { name = "python-dotenv" },
 ]
 
 [package.dev-dependencies]
@@ -461,8 +463,10 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "psycopg2-binary", specifier = "==2.9.13" },
     { name = "pydantic", specifier = "==2.14.4" },
     { name = "pyspark", specifier = "==4.3.0" },
+    { name = "python-dotenv", specifier = "==1.2.4" },
 ]
 
 [package.metadata.requires-dev]
